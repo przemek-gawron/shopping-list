@@ -44,7 +44,16 @@ const SPICES = new Set([
   'Kardamon', 'Czarnuszka',
 ]);
 
+/** Numbered section headings of newer plans: "I. ŚNIADANIA (ok. 500 kcal)", "V. KOLACJE". */
+const numbered = (name: string) => new RegExp(`^[IVX]+\\.\\s*${name}\\s*(?:\\([^()]*kcal[^()]*\\))?$`);
+
 const SECTIONS: { pattern: RegExp; group: string; emoji: string }[] = [
+  { pattern: numbered('ŚNIADANIA'), group: 'Śniadania', emoji: '🍳' },
+  { pattern: numbered('DRUGIE ŚNIADANIA'), group: 'Drugie śniadania', emoji: '🥪' },
+  { pattern: numbered('OBIADY'), group: 'Obiady', emoji: '🍲' },
+  { pattern: numbered('KOLACJE'), group: 'Kolacje', emoji: '🥗' },
+  { pattern: numbered('PODWIECZORKI'), group: 'Podwieczorki', emoji: '🍰' },
+  { pattern: /^POSIŁKI POTRENINGOWE\s*(?:\([^()]*kcal[^()]*\))?$/, group: 'Po treningu', emoji: '🥞' },
   { pattern: /^PRZYKŁADOWE ŚNIADANIA/, group: 'Śniadania', emoji: '🍳' },
   { pattern: /^PRZYKŁADOWE DRUGIE ŚNIADANIA/, group: 'Drugie śniadania', emoji: '🥪' },
   { pattern: /^PRZYKŁADOWE OBIADY/, group: 'Obiady', emoji: '🍲' },
