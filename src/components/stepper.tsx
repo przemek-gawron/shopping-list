@@ -27,6 +27,7 @@ export function Stepper({ value, onChange, min = 1, max = 99, step = 1, format, 
   const t = useT();
   /** Which way the last button moved the value: the new number rolls in from that side. */
   const [direction, setDirection] = useState(1);
+  const shown = format ? format(value) : String(value);
   const button = (icon: 'minus' | 'plus', next: number, disabled: boolean, label: string) => (
     <Pressable
       onPress={() => {
@@ -57,8 +58,9 @@ export function Stepper({ value, onChange, min = 1, max = 99, step = 1, format, 
             color={onValuePress ? 'tint' : 'text'}
             style={styles.value}
             onPress={onValuePress}
-            accessibilityRole={onValuePress ? 'button' : undefined}>
-            {format ? format(value) : String(value)}
+            accessibilityRole={onValuePress ? 'button' : undefined}
+            accessibilityLabel={context ? `${shown} – ${context}` : undefined}>
+            {shown}
           </ThemedText>
         </Animated.View>
       </LayoutAnimationConfig>
